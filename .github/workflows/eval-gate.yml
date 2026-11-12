@@ -12,6 +12,7 @@ permissions:
 env:
   EVAL_TIER: ${{ github.event_name == 'pull_request' && 'sample' || 'full' }}
   ANCHOR_EVAL_ADAPTER: ${{ vars.ANCHOR_EVAL_ADAPTER }}
+  ANCHOR_SECURITY_EVIDENCE: ${{ vars.ANCHOR_SECURITY_EVIDENCE }}
 concurrency:
   group: anchor-eval-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -111,6 +112,8 @@ jobs:
       - run: python -m pytest -q anchor_ai/tests
       - name: Security harness offline integration
         run: ruby test/integration/redteam_harness_test.rb
+      - name: Full offline security composition
+        run: ruby bin/redteam_harness.rb --suite full --target hardened_release
       - name: Candidate endpoint security gate
         run: python -m eval.redteam_gate --release
       - run: python eval/retrieval_gate.py
@@ -142,6 +145,9 @@ jobs:
           path: .git/anchor-eval
       - name: Find and fetch successful full main baseline
         run: python -m eval.release_gate baseline
+      - name: Validate production security evidence
+        if: always()
+        run: python -m labs.security_hardening.milestone --release
       - name: Always decide and publish redacted dashboard
         if: always()
         run: |
