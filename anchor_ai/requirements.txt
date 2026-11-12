@@ -32,6 +32,9 @@ llama-index-core>=0.14,<0.15
 # AutoGen AgentChat 0.7 (archived upstream; kept for the AutoGen conversation lab only).
 autogen-agentchat>=0.7,<0.8
 
+# Optional real-browser adapter; browser binaries are preinstalled in the image.
+playwright==1.58.0
+
 # MCP server: the official SDK, pinned to one release because 2.x changed
 # its API (FastMCP became MCPServer). PyJWT verifies OAuth access tokens.
 mcp==2.3.0
