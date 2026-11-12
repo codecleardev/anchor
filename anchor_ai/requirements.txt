@@ -29,6 +29,9 @@ langgraph-checkpoint-sqlite>=3,<4
 # Query engines delegate retrieval and generation to Anchor's existing boundaries.
 llama-index-core>=0.14,<0.15
 
+# AutoGen AgentChat 0.7 (archived upstream; kept for the AutoGen conversation lab only).
+autogen-agentchat>=0.7,<0.8
+
 # MCP server: the official SDK, pinned to one release because 2.x changed
 # its API (FastMCP became MCPServer). PyJWT verifies OAuth access tokens.
 mcp==2.3.0
