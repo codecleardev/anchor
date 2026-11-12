@@ -26,6 +26,9 @@ langgraph>=1.2,<1.3
 langgraph-checkpoint>=3,<5
 langgraph-checkpoint-sqlite>=3,<4
 
+# Query engines delegate retrieval and generation to Anchor's existing boundaries.
+llama-index-core>=0.14,<0.15
+
 # MCP server: the official SDK, pinned to one release because 2.x changed
 # its API (FastMCP became MCPServer). PyJWT verifies OAuth access tokens.
 mcp==2.3.0
