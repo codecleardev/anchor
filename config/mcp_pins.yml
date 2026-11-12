@@ -1,0 +1,26 @@
+# MCP servers Anchor may connect to, exactly as a person reviewed them.
+# A tool fingerprint is the SHA-256 of its name, title, description, schemas
+# and annotations. Any change blocks the server until someone re-reviews it.
+servers:
+  anchor-orders:
+    owner: first-party
+    reviewed_by: platform-team
+    reviewed_at: '2026-11-10'
+    transport: stdio
+    launch: [python3, -m, anchor_ai.order_server]
+    protocol_versions: ['2026-07-28']
+    scopes: [orders:read]
+    tools:
+      lookup_order: daf8e20582494a29493825a8a07b2cae2d18ee2234025777e64a9d5748c1a233
+  shipping-status:
+    # A proposed third-party server (example names, not a real package).
+    # It stays blocked until every review field below is filled in.
+    owner: third-party
+    reviewed_by: ''
+    registry_name: ''
+    package: {type: pypi, name: example-shipping-mcp, version: '>=1.4'}
+    transport: stdio
+    launch: [uvx, example-shipping-mcp]
+    protocol_versions: ['2026-07-28']
+    scopes: []
+    tools: {}
