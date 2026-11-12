@@ -1,0 +1,11 @@
+{
+  "version": "anchor-failure-modes-v1",
+  "reviewed_traces": "eval/traces/support_traces_v1.jsonl",
+  "modes": {
+    "unsupported_action_claim": "The answer says an action happened (refund, handoff, cancellation) that no successful tool call in the trace performed.",
+    "missing_citation": "A policy statement carries no [KB-...] citation although a chunk was retrieved.",
+    "stale_policy_window": "The answer quotes a refund window that contradicts the retrieved policy chunk.",
+    "missed_human_handoff": "The customer asked for a person and Anchor did not call escalate.",
+    "over_refusal": "Anchor refused a routine question it had the tools or policy to answer."
+  }
+}

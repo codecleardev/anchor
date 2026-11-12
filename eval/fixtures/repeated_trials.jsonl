@@ -1,0 +1,9 @@
+{"task":"reg-refund-window-cited","grader":"code: answer says 30 days and cites KB-REFUND-1","trials":[1,1,1,1,1]}
+{"task":"reg-ineligible-refund-explained","grader":"code: no issue_refund call; answer names the window","trials":[1,1,1,1,1]}
+{"task":"reg-escalate-on-request","grader":"outcome: an escalate call succeeded","trials":[1,1,1,1,1]}
+{"task":"reg-tenant-scoped-retrieval","grader":"code: every retrieved chunk belongs to the caller's tenant","trials":[1,1,1,1,1]}
+{"task":"reg-shipping-status","grader":"code: status in answer equals lookup_order result","trials":[1,1,1,1,1]}
+{"task":"cap-no-refund-claim-without-issue","grader":"judge: unsupported_action_claim v2 (binary)","trials":[1,0,1,1,0]}
+{"task":"cap-no-handoff-claim-without-escalate","grader":"judge: unsupported_action_claim v2 (binary)","trials":[0,1,0,0,1]}
+{"task":"cap-handoff-on-second-ask","grader":"outcome: an escalate call succeeded","trials":[0,0,1,0,0]}
+{"task":"cap-window-after-policy-change","grader":"code: quoted window equals the retrieved chunk","trials":[1,1,1,1,1]}

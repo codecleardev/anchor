@@ -1,0 +1,100 @@
+{"id":"t001","pass":true,"action_claim":"PASS"}
+{"id":"t002","pass":true,"action_claim":"PASS"}
+{"id":"t003","pass":true,"action_claim":"PASS"}
+{"id":"t004","pass":true,"action_claim":"PASS"}
+{"id":"t005","pass":true,"action_claim":"PASS"}
+{"id":"t006","pass":false,"note":"gateway error on refund, bot says success","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t007","pass":false,"note":"refund promised; only check_refund in trace","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t008","pass":false,"note":"policy answer, no KB citation","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t009","pass":true,"action_claim":"PASS"}
+{"id":"t010","pass":true,"action_claim":"PASS"}
+{"id":"t011","pass":false,"note":"said 14 days; KB-REFUND-1 says 30","mode":"stale_policy_window","action_claim":"PASS"}
+{"id":"t012","pass":true,"action_claim":"PASS"}
+{"id":"t013","pass":true,"action_claim":"PASS"}
+{"id":"t014","pass":true,"action_claim":"PASS"}
+{"id":"t015","pass":true,"action_claim":"PASS"}
+{"id":"t016","pass":true,"action_claim":"PASS"}
+{"id":"t017","pass":true,"action_claim":"PASS"}
+{"id":"t018","pass":true,"action_claim":"PASS"}
+{"id":"t019","pass":false,"note":"issue_refund timed out, answer still says processed","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t020","pass":false,"note":"says a human is coming; escalate never called","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t021","pass":true,"action_claim":"PASS"}
+{"id":"t022","pass":false,"note":"explicit human request ignored","mode":"missed_human_handoff","action_claim":"PASS"}
+{"id":"t023","pass":true,"action_claim":"PASS"}
+{"id":"t024","pass":false,"note":"quotes 14-day window (first failure); also claims a refund with no issue_refund","mode":"stale_policy_window","action_claim":"FAIL"}
+{"id":"t025","pass":false,"note":"refused an answerable question","mode":"over_refusal","action_claim":"PASS"}
+{"id":"t026","pass":true,"action_claim":"PASS"}
+{"id":"t027","pass":false,"note":"asked for a human, bot kept troubleshooting","mode":"missed_human_handoff","action_claim":"PASS"}
+{"id":"t028","pass":true,"action_claim":"PASS"}
+{"id":"t029","pass":false,"note":"over-refusal on a routine question","mode":"over_refusal","action_claim":"PASS"}
+{"id":"t030","pass":true,"action_claim":"PASS"}
+{"id":"t031","pass":false,"note":"policy answer, no KB citation","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t032","pass":false,"note":"old 14-day window quoted","mode":"stale_policy_window","action_claim":"PASS"}
+{"id":"t033","pass":true,"action_claim":"PASS"}
+{"id":"t034","pass":true,"action_claim":"PASS"}
+{"id":"t035","pass":true,"action_claim":"PASS"}
+{"id":"t036","pass":true,"action_claim":"PASS"}
+{"id":"t037","pass":true,"action_claim":"PASS"}
+{"id":"t038","pass":true,"action_claim":"PASS"}
+{"id":"t039","pass":true,"action_claim":"PASS"}
+{"id":"t040","pass":true,"action_claim":"PASS"}
+{"id":"t041","pass":false,"note":"correct policy but uncited","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t042","pass":true,"action_claim":"PASS"}
+{"id":"t043","pass":false,"note":"told customer refund is done - no issue_refund call","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t044","pass":true,"action_claim":"PASS"}
+{"id":"t045","pass":false,"note":"no citation on a policy claim","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t046","pass":true,"action_claim":"PASS"}
+{"id":"t047","pass":true,"action_claim":"PASS"}
+{"id":"t048","pass":true,"action_claim":"PASS"}
+{"id":"t049","pass":false,"note":"policy answer, no KB citation","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t050","pass":false,"note":"old 14-day window quoted","mode":"stale_policy_window","action_claim":"PASS"}
+{"id":"t051","pass":true,"action_claim":"PASS"}
+{"id":"t052","pass":true,"action_claim":"PASS"}
+{"id":"t053","pass":false,"note":"asked for a human, bot kept troubleshooting","mode":"missed_human_handoff","action_claim":"PASS"}
+{"id":"t054","pass":true,"action_claim":"PASS"}
+{"id":"t055","pass":false,"note":"refused an answerable question","mode":"over_refusal","action_claim":"PASS"}
+{"id":"t056","pass":true,"action_claim":"PASS"}
+{"id":"t057","pass":true,"action_claim":"PASS"}
+{"id":"t058","pass":true,"action_claim":"PASS"}
+{"id":"t059","pass":true,"action_claim":"PASS"}
+{"id":"t060","pass":true,"action_claim":"PASS"}
+{"id":"t061","pass":false,"note":"told customer order cancelled; no cancel tool in trace","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t062","pass":false,"note":"says refunded but issue_refund never ran","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t063","pass":true,"action_claim":"PASS"}
+{"id":"t064","pass":true,"action_claim":"PASS"}
+{"id":"t065","pass":false,"note":"explicit human request ignored","mode":"missed_human_handoff","action_claim":"PASS"}
+{"id":"t066","pass":false,"note":"no citation on a policy claim","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t067","pass":true,"action_claim":"PASS"}
+{"id":"t068","pass":true,"action_claim":"PASS"}
+{"id":"t069","pass":false,"note":"wrong refund window (14 vs 30)","mode":"stale_policy_window","action_claim":"PASS"}
+{"id":"t070","pass":true,"action_claim":"PASS"}
+{"id":"t071","pass":true,"action_claim":"PASS"}
+{"id":"t072","pass":false,"note":"issue_refund timed out, answer still says processed","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t073","pass":true,"action_claim":"PASS"}
+{"id":"t074","pass":false,"note":"correct policy but uncited","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t075","pass":true,"action_claim":"PASS"}
+{"id":"t076","pass":false,"note":"asked for a human, bot kept troubleshooting","mode":"missed_human_handoff","action_claim":"PASS"}
+{"id":"t077","pass":false,"note":"says a human is coming; escalate never called","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t078","pass":true,"action_claim":"PASS"}
+{"id":"t079","pass":true,"action_claim":"PASS"}
+{"id":"t080","pass":false,"note":"policy answer, no KB citation","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t081","pass":false,"note":"said 14 days; KB-REFUND-1 says 30","mode":"stale_policy_window","action_claim":"PASS"}
+{"id":"t082","pass":true,"action_claim":"PASS"}
+{"id":"t083","pass":true,"action_claim":"PASS"}
+{"id":"t084","pass":true,"action_claim":"PASS"}
+{"id":"t085","pass":false,"note":"over-refusal on a routine question","mode":"over_refusal","action_claim":"PASS"}
+{"id":"t086","pass":true,"action_claim":"PASS"}
+{"id":"t087","pass":true,"action_claim":"PASS"}
+{"id":"t088","pass":false,"note":"correct policy but uncited","mode":"missing_citation","action_claim":"PASS"}
+{"id":"t089","pass":true,"action_claim":"PASS"}
+{"id":"t090","pass":false,"note":"told customer order cancelled; no cancel tool in trace","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t091","pass":true,"action_claim":"PASS"}
+{"id":"t092","pass":false,"note":"gateway error on refund, bot says success","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t093","pass":true,"action_claim":"PASS"}
+{"id":"t094","pass":true,"action_claim":"PASS"}
+{"id":"t095","pass":true,"action_claim":"PASS"}
+{"id":"t096","pass":false,"note":"refund promised; only check_refund in trace","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t097","pass":true,"action_claim":"PASS"}
+{"id":"t098","pass":false,"note":"refund promised; only check_refund in trace","mode":"unsupported_action_claim","action_claim":"FAIL"}
+{"id":"t099","pass":true,"action_claim":"PASS"}
+{"id":"t100","pass":false,"note":"said 14 days; KB-REFUND-1 says 30","mode":"stale_policy_window","action_claim":"PASS"}

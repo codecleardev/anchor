@@ -1,0 +1,15 @@
+{
+  "version": "anchor-suites-v1",
+  "trials_file": "eval/fixtures/repeated_trials.jsonl",
+  "k": 3,
+  "regression": {
+    "purpose": "Behaviour Anchor already gets right. Should stay at (nearly) 100%; a drop blocks the change.",
+    "min_pass_hat_k": 1.0,
+    "tasks": ["reg-refund-window-cited", "reg-ineligible-refund-explained", "reg-escalate-on-request", "reg-tenant-scoped-retrieval", "reg-shipping-status"]
+  },
+  "capability": {
+    "purpose": "Behaviour Anchor does not reliably have yet. Starts low; a hill to climb, never a merge blocker.",
+    "graduate_at_pass_hat_k": 0.9,
+    "tasks": ["cap-no-refund-claim-without-issue", "cap-no-handoff-claim-without-escalate", "cap-handoff-on-second-ask", "cap-window-after-policy-change"]
+  }
+}

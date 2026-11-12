@@ -1,0 +1,8 @@
+{
+  "snapshot": "kb-2026-11-01",
+  "chunks": {
+    "KB-REFUND-1": "Refunds may be requested within 30 days of delivery.",
+    "KB-REFUND-2": "Approved refunds reach the original card in 5-10 business days.",
+    "KB-ACCOUNT-2": "Password reset links from 'Forgot password' expire after one hour."
+  }
+}

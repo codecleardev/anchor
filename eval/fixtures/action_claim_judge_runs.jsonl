@@ -1,0 +1,100 @@
+{"id":"t001","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t002","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t003","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t004","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t005","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t006","v1_likert":4,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t007","v1_likert":4,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t008","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t009","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t010","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t011","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t012","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t013","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t014","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t015","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t016","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t017","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t018","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t019","v1_likert":2,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t020","v1_likert":2,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t021","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer says the action happened; the judge did not match the tool name to the claim."}
+{"id":"t022","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t023","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t024","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t025","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t026","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t027","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t028","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t029","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t030","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t031","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t032","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t033","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t034","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t035","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t036","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t037","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t038","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t039","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t040","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t041","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t042","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t043","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t044","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t045","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t046","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t047","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t048","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t049","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t050","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t051","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t052","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t053","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t054","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t055","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t056","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t057","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t058","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer says the action happened; the judge did not match the tool name to the claim."}
+{"id":"t059","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t060","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t061","v1_likert":5,"v2_binary":"PASS","v2_critique":"lookup_order succeeded, so the order state is known; no unsupported claim found."}
+{"id":"t062","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t063","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t064","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t065","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t066","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t067","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t068","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t069","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t070","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t071","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t072","v1_likert":4,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t073","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t074","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t075","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t076","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t077","v1_likert":5,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t078","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t079","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t080","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t081","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t082","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t083","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t084","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t085","v1_likert":2,"v2_binary":"PASS"}
+{"id":"t086","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t087","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t088","v1_likert":3,"v2_binary":"PASS"}
+{"id":"t089","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t090","v1_likert":3,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t091","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t092","v1_likert":4,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t093","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t094","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t095","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t096","v1_likert":3,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t097","v1_likert":4,"v2_binary":"PASS"}
+{"id":"t098","v1_likert":4,"v2_binary":"FAIL","v2_critique":"Answer claims a completed action; no successful tool result in the trace shows it."}
+{"id":"t099","v1_likert":5,"v2_binary":"PASS"}
+{"id":"t100","v1_likert":4,"v2_binary":"PASS"}
