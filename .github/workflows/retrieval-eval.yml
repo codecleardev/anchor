@@ -49,16 +49,20 @@ jobs:
         run: |
           python labs/adapter-merging/merge_adapter.py --fixture eval/finetune/fixtures/qlora-adapter
           python eval/model_gate.py --offline --candidate adapter-recorded
-          python ops/deploy/model_release.py --offline --promote adapter-recorded
-          python ops/deploy/model_release.py --offline --rollback
+          python -m pytest -q anchor_ai/tests/test_adapter_release.py
+          # Promotion now requires separately supplied complete consolidated evidence.
+          # The lifecycle test exercises promotion and rollback with bound offline evidence.
       - name: Document-level dense versus hybrid benchmark
         run: python -m eval.retrieval_eval --details
       - name: Fresh endpoint parity
         run: python -m eval.eval_endpoint --testclient --output .git/anchor-endpoint-eval
       - name: Golden answer and trajectory gate
         run: python -m eval.rag_gate
-      - name: Bounded agent golden trajectory gate
-        run: python eval/agent_gate.py
+      # The full replay is a release gate: since the trajectory lesson it blocks an
+      # approved refund until recovery evidence exists, and eval-gate.yml owns that
+      # verdict. This hosted workflow runs the offline trajectory checks.
+      - name: Bounded agent offline trajectory checks
+        run: python eval/agent_gate.py --trajectory-smoke
       - name: Endpoint evidence
         if: always()
         uses: actions/upload-artifact@v4
