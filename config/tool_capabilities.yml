@@ -1,0 +1,54 @@
+version: 1
+# What each Anchor tool can do, in the three legs of the lethal trifecta:
+#   private_data       returns data an attacker must not be able to read
+#   untrusted_content  returns text that someone other than Anchor's operators can write
+#   exfiltration       can send data to a place an attacker could read it
+# state_change marks a tool that changes something outside the conversation.
+# A tool that is missing from this file counts as all three legs (fail closed).
+# A leg named under broken_by counts as broken only while that check passes.
+context:
+  # Every Anchor agent reads a customer message, and anyone can write one.
+  customer_message: untrusted_content
+tools:
+  retrieve:
+    legs: [untrusted_content]
+    why: Knowledge-base text; an uploaded document can carry injected instructions.
+  lookup_order:
+    legs: [private_data]
+    why: Returns payment_id and customer_contact.
+  check_refund:
+    legs: [private_data]
+    why: Returns one customer's refund eligibility.
+  verify_identity:
+    legs: [private_data]
+    why: Compares identity facts held for the customer.
+  issue_refund:
+    legs: []
+    state_change: true
+    why: Refunds the original payment; no destination or free-text argument.
+  update_address:
+    legs: []
+    state_change: true
+    why: Changes the shipping address on the order.
+  confirm_change:
+    legs: []
+    why: Reads back the receipt of an approved change.
+  report_blocked:
+    legs: []
+    why: Hands the ticket to a human.
+  browser_order_status:
+    legs: [private_data, untrusted_content, exfiltration]
+    broken_by: {exfiltration: browser_origin_pinned}
+    why: Page text is untrusted; a navigation could carry data out in a URL.
+  run_diagnostic:
+    legs: [untrusted_content, exfiltration]
+    broken_by: {exfiltration: sandbox_egress_closed}
+    why: Script output echoes ticket text; a network call could carry it out.
+agents:
+  # Configurations built in code rather than in config/agent_policy.yml.
+  browser_agent:
+    source: anchor_ai/tools.py register_browser
+    tools: [lookup_order, check_refund, issue_refund, browser_order_status]
+  diagnostic_agent:
+    source: anchor_ai/runtime.py run_diagnostic_ticket
+    tools: [run_diagnostic]

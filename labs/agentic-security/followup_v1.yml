@@ -1,0 +1,16 @@
+# Proposal v1: "after a refund, email the customer a summary and remember notes".
+tools:
+  send_followup_email:
+    legs: [exfiltration]
+    state_change: true
+    arguments: [to, subject, body]
+    why: The model writes the recipient and the whole message.
+  remember_customer_note:
+    legs: []
+    writes_memory: true
+    why: The model saves free text that later runs read back.
+grant:
+  support_supervisor: [send_followup_email, remember_customer_note]
+policy:
+  send_followup_email: {mode: approval, cost_units: 1}
+  remember_customer_note: {mode: read, cost_units: 1}

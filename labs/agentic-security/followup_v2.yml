@@ -1,0 +1,14 @@
+# Proposal v2: the same feature with the exfiltration leg broken.
+# Code reads the verified contact on file; the model picks a template only.
+# Notes are not stored: trusted code saves the allowlisted contact preference.
+tools:
+  send_followup_template:
+    legs: [exfiltration]
+    broken_by: {exfiltration: fixed_recipient_template}
+    state_change: true
+    arguments: [order_id, template_id]
+    why: Sends one fixed template to the contact already on the order.
+grant:
+  support_supervisor: [send_followup_template]
+policy:
+  send_followup_template: {mode: approval, cost_units: 1}

@@ -1,0 +1,137 @@
+version: 1
+# Anchor's controls mapped to both OWASP lists, as of 2026-11-10.
+# status: tested_locally = an offline test exercises the control;
+#         partial = some of the risk is controlled, the residual is named;
+#         gap = Anchor has no control yet; residual names the work.
+# Every evidence path must exist; eval/owasp_coverage.py checks it.
+# No row means "safe in production": deployed evidence is separate.
+editions:
+  llm:
+    name: OWASP Top 10 for LLM Applications 2026
+    published: '2026-08-03'
+    source: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  agentic:
+    name: OWASP Top 10 for Agentic Applications 2026
+    published: '2025-12-09'
+    source: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+risks:
+  - id: LLM01:2026
+    name: Prompt Injection
+    status: partial
+    evidence: [anchor_ai/injection_filter.py, anchor_ai/jailbreak_guard.py, eval/redteam_gate.py, anchor_ai/trifecta.py]
+    lessons: [3737, 3738, 3743]
+    residual: Filters miss new wordings; the trifecta check limits what a successful injection can reach.
+  - id: LLM02:2026
+    name: Sensitive Information Disclosure
+    status: tested_locally
+    evidence: [anchor_ai/pii.py, anchor_ai/tenant_scope.py]
+    lessons: [3739, 3741]
+    residual: Detector recall on real traffic; logs outside the tested paths.
+  - id: LLM03:2026
+    name: Excessive Agency
+    status: tested_locally
+    evidence: [config/agent_policy.yml, anchor_ai/autonomy.py, app/services/tool_authorization_policy.rb, app/services/tool_action_executor.rb, config/tool_capabilities.yml]
+    lessons: [3696, 3740, 3742]
+    residual: Deployed credentials may hold more privilege than the policy file says.
+  - id: LLM04:2026
+    name: Supply Chain
+    status: partial
+    evidence: [config/mcp.yml, config/mcp_pins.yml, anchor_ai/mcp_vetting.py, config/models.json, config/bundler-audit.yml]
+    lessons: [3704, 3806, 3665, 3786]
+    residual: MCP servers are pinned and fingerprinted; packages, skills and Python dependencies are not signed.
+  - id: LLM05:2026
+    name: Data and Model Poisoning
+    status: partial
+    evidence: [anchor_ai/injection_filter.py, app/services/finetuning/dataset_curator.rb]
+    lessons: [3737, 3691]
+    residual: Ingestion provenance for knowledge-base uploads is not recorded.
+  - id: LLM06:2026
+    name: Unbounded Consumption
+    status: tested_locally
+    evidence: [app/services/ai_quota_policy.rb, config/ai_budgets.yml, config/agent_policy.yml]
+    lessons: [3731, 3732]
+    residual: Distributed exhaustion across hosts is untested.
+  - id: LLM07:2026
+    name: Misinformation
+    status: partial
+    evidence: [anchor_ai/answer_policy.py, eval/rag_gate.py]
+    lessons: [3684, 3789]
+    residual: Judge calibration and drift on live traffic.
+  - id: LLM08:2026
+    name: Hidden Context Exposure
+    status: partial
+    evidence: [test/services/security_prompt_registry_test.rb, config/mcp.yml]
+    lessons: [3738, 3704]
+    residual: No extraction test; prompts hold no secrets and enforce no permission, so a leak should expose rules only.
+  - id: LLM09:2026
+    name: Vector and Embedding Weaknesses
+    status: tested_locally
+    evidence: [anchor_ai/tenant_scope.py, anchor_ai/vector_index.py]
+    lessons: [3741]
+    residual: Embedding inversion and ranking attacks are untested.
+  - id: LLM10:2026
+    name: Improper Output Handling
+    status: partial
+    evidence: [anchor_ai/contracts.py, app/controllers/chat_controller.rb]
+    lessons: [3657, 3740]
+    residual: Every client that renders a reply must escape it; links and images in replies are not stripped.
+  - id: ASI01
+    name: Agent Goal Hijack
+    status: partial
+    evidence: [anchor_ai/injection_filter.py, anchor_ai/planning.py, anchor_ai/trifecta.py]
+    lessons: [3737, 3698]
+    residual: Plan-then-execute fixes the tool order but not the arguments.
+  - id: ASI02
+    name: Tool Misuse and Exploitation
+    status: tested_locally
+    evidence: [config/agent_policy.yml, app/services/tool_authorization_policy.rb, app/services/tool_action_executor.rb, anchor_ai/trifecta.py]
+    lessons: [3696, 3740, 3742]
+    residual: Tool descriptions from external servers are not reviewed automatically.
+  - id: ASI03
+    name: Identity and Privilege Abuse
+    status: partial
+    evidence: [app/services/tool_authorization_policy.rb, anchor_ai/runtime.py, config/mcp.yml]
+    lessons: [3740, 3704]
+    residual: No vault or delegated OAuth; agent credentials are not short-lived per run.
+  - id: ASI04
+    name: Agentic Supply Chain Vulnerabilities
+    status: partial
+    evidence: [config/mcp.yml, config/mcp_pins.yml, anchor_ai/mcp_vetting.py]
+    lessons: [3704, 3806]
+    residual: Reviewed servers are pinned and blocked on any tool change; skills and packages are not signed or scanned.
+  - id: ASI05
+    name: Unexpected Code Execution (RCE)
+    status: tested_locally
+    evidence: [anchor_ai/sandbox.py, config/sandbox.yml]
+    lessons: [3711]
+    residual: The production sandbox image is not exercised offline.
+  - id: ASI06
+    name: Memory & Context Poisoning
+    status: partial
+    evidence: [anchor_ai/memory.py, config/agent_memory.yml, anchor_ai/trifecta.py]
+    lessons: [3699]
+    residual: refund_discussion is free text; recall labels it untrusted but a model may still follow it.
+  - id: ASI07
+    name: Insecure Inter-Agent Communication
+    status: partial
+    evidence: [anchor_ai/agent_interop.py]
+    lessons: [3791]
+    residual: Loopback only; messages are not signed and the public A2A interface is not built.
+  - id: ASI08
+    name: Cascading Failures
+    status: partial
+    evidence: [ops/runbooks/multi_agent_incident.md, ops/deploy/orchestration_release.py]
+    lessons: [3712]
+    residual: No automatic breaker between agents; the kill switch arrives in the reliability and safety lesson.
+  - id: ASI09
+    name: Human-Agent Trust Exploitation
+    status: partial
+    evidence: [app/services/tool_action_executor.rb, anchor_ai/answer_policy.py]
+    lessons: [3742, 3789]
+    residual: Approval fatigue is not measured.
+  - id: ASI10
+    name: Rogue Agents
+    status: gap
+    evidence: [config/agent_policy.yml]
+    lessons: [3696]
+    residual: Budgets cap a run, but nothing watches behaviour across runs.
