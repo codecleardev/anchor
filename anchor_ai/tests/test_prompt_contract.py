@@ -124,6 +124,22 @@ def test_registry_export_demo(monkeypatch):
     print('PASS: same ticket, two pinned contracts; buffered and streaming settings match')
 
 
+def test_regression_adapter_preserves_existing_contract():
+    from eval.regression_provider import fixture_input, ReplayClient
+    source = fixture_input()
+    for exported in source['prompts']:
+        values = exported['contract']
+        contract = PromptContract.model_validate(values)
+        assert request(values).prompt_contract == contract
+        rendered = render_chat(contract, TICKET)
+        assert TICKET in rendered
+        assert '{{ticket}}' not in rendered
+        answer = ReplayClient().complete(values,
+            {'id': 'refund-01', 'query': TICKET})
+        assert isinstance(answer['text'], str)
+        assert values['model_id'] == 'gpt-4.1-2025-04-14'
+
+
 async def browser_frames(message):
     from anchor_ai.streaming import provider_tokens, stream_reply
     return b''.join([frame async for frame in stream_reply(provider_tokens(message), interval=0.001)])
