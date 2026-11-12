@@ -13,7 +13,6 @@ import time
 from urllib.parse import urlsplit
 
 
-
 def child():
     import runpy
     fixture, mode, raw = sys.argv[2:]
@@ -221,6 +220,7 @@ class SandboxService:
                 audit.fail(error.code)
                 return SandboxResult(exit_reason=error.code,
                                      backend='rehearsal' if self.rehearsal else 'production').model_dump()
+
 
 if __name__ == '__main__':
     service = SandboxService(rehearsal=True)
