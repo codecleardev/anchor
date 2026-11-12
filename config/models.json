@@ -1,12 +1,14 @@
 {
   "as_of": "2026-11-10",
-  "note": "Anchor's one model file. Model names and the request fields each model accepts change often: before any live use, re-check this file against the sources below and update it in a reviewed commit. The request rules were checked against the providers' API docs on as_of, not by a live call.",
+  "note": "Anchor's one dated model catalog. Model names, prices and shutdown dates change often: before any live use, re-check every entry against the sources below and update this file in a reviewed commit. Prices are USD per 1M tokens, standard tier, short context. The defaults and request_families sections (added in the LLM provider APIs lesson) were checked against the providers' API docs on as_of, not by a live call.",
   "sources": {
+    "openai_pricing": "https://developers.openai.com/api/docs/pricing",
     "openai_models": "https://developers.openai.com/api/docs/models",
-    "openai_chat_completions": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
-    "openai_gpt6_guide": "https://developers.openai.com/api/docs/guides/latest-model",
     "openai_deprecations": "https://developers.openai.com/api/docs/deprecations",
     "anthropic_models": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "anthropic_deprecations": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "openai_chat_completions": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+    "openai_gpt6_guide": "https://developers.openai.com/api/docs/guides/latest-model",
     "anthropic_effort": "https://platform.claude.com/docs/en/build-with-claude/effort"
   },
   "defaults": {
@@ -34,5 +36,47 @@
       "token_limit_field": "max_tokens",
       "instruction_role": "system"
     }
+  },
+  "price_version": "gpt-4o-mini-standard-2024-07",
+  "models": {
+    "gpt-4o-mini": {
+      "provider": "openai",
+      "role": "Anchor's recorded replay fixtures were captured with this model",
+      "input": "0.15", "cached_input": "0.075", "cache_write_input": "0", "output": "0.60",
+      "shuts_down": "2027-01-14", "replacement": "gpt-6-luna"
+    },
+    "anchor-reasoning-replay": {
+      "provider": "fixture",
+      "role": "illustrative fixture rates only; not a live model price",
+      "input": "1.25", "cached_input": "0", "cache_write_input": "0", "output": "10"
+    },
+    "gpt-6-luna": {
+      "provider": "openai", "role": "small, low-cost model; reasoning effort none to max",
+      "input": "0.10", "cached_input": "0.01", "output": "0.50", "context_window": 1050000
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai", "role": "mid-tier model; reasoning effort none to max",
+      "input": "1.00", "cached_input": "0.05", "output": "5.00", "context_window": 1050000
+    },
+    "gpt-6.1-sol": {
+      "provider": "openai", "role": "higher-capability model; reasoning effort low to max",
+      "input": "2.00", "cached_input": "0.10", "output": "10.00", "context_window": 1050000
+    },
+    "claude-haiku-5-5": {
+      "provider": "anthropic", "role": "fastest Claude model; adaptive thinking",
+      "input": "0.10", "output": "0.50", "price_note": "listed as 'from' these prices", "context_window": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "provider": "anthropic", "role": "balance of speed and intelligence; adaptive thinking",
+      "input": "2.00", "output": "10.00", "context_window": 1000000
+    },
+    "claude-opus-5-5": {
+      "provider": "anthropic", "role": "long-running agentic and knowledge work; adaptive thinking",
+      "input": "4.00", "output": "20.00", "context_window": 1000000
+    }
+  },
+  "pinned_snapshots": {
+    "gpt-4.1-2025-04-14": {"used_by": "chat:v1, chat:v2", "shuts_down": "2027-01-14", "replacement": "gpt-6-luna"},
+    "gpt-4o-mini-2024-07-18": {"used_by": "context tests (test_context.py)", "shuts_down": "2027-01-14", "replacement": "gpt-6-luna"}
   }
 }
