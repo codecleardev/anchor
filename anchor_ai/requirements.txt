@@ -14,3 +14,6 @@ scikit-learn>=1.4,<2
 # Triad replay uses the standard library; RAGAS and TruLens SDKs are optional.
 
 # LoRA contract validation and geometry use existing dependencies; no PEFT or GPU required.
+
+# MCP uses the constrained JSON-response Streamable HTTP tools subset.
+jsonschema>=4,<5
