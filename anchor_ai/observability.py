@@ -70,7 +70,7 @@ ERRORS = {'validation_failed', 'service_auth_failed', 'service_not_configured',
           'missing_provider_key', 'invalid_provider_mode', 'provider_rejected',
           'invalid_reasoning_effort', 'invalid_reasoning_limit',
           'unsupported_reasoning_model', 'replay_miss', 'client_disconnect',
-          'context_budget_exceeded'}
+          'context_budget_exceeded', 'pii_redaction_unavailable'}
 FIELDS.update({'sandbox_backend', 'sandbox_exit_reason', 'sandbox_output_bytes'})
 ERRORS.update({'isolation_unavailable', 'capacity_unavailable', 'tenant_quota',
                'unapproved_script', 'sandbox_unauthorized', 'confirmation_required',
@@ -122,13 +122,22 @@ def estimate(model, tokens, prices=None):
                      ('input', 'cached_input', 'cache_write_input', 'output')) / Decimal(1000000))
 
 
+def new_span_id():
+    # A span id is 16 random hex characters. One that happens to be all digits
+    # would look like a card number to the PII redactor, so draw again.
+    while True:
+        value = uuid.uuid4().hex[:16]
+        if not value.isdigit():
+            return value
+
+
 class Span:
     def __init__(self, name, ctx=None, **fields):
         parent = CURRENT.get()
         ctx = ctx or ({'request_id': parent.record['request_id'],
                        'trace_id': parent.record['trace_id'],
                        'parent_span_id': parent.record['span_id']} if parent else context({}))
-        self.record = dict(event='span', name=name, **ctx, span_id=uuid.uuid4().hex[:16],
+        self.record = dict(event='span', name=name, **ctx, span_id=new_span_id(),
                            started_at=now(), status='ok', error_type=None,
                            error_message=None, tokens=None, cost_estimate=None)
         self.started = time.monotonic()
@@ -540,7 +549,7 @@ class LatencyBoundary:
                    for k, v in scope.get('headers', [])}
         ctx = context(headers)
         if ctx['parent_span_id'] is None:
-            headers['traceparent'] = '00-' + ctx['trace_id'] + '-' + uuid.uuid4().hex[:16] + '-01'
+            headers['traceparent'] = '00-' + ctx['trace_id'] + '-' + new_span_id() + '-01'
         scope = dict(scope, headers=[(k.encode('latin1'), v.encode('latin1'))
                                     for k, v in headers.items()])
         profile = Profile(ctx['trace_id'])
