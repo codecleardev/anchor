@@ -1,0 +1,15 @@
+/.bundle
+/log/*
+/tmp/*
+/storage/*
+/db/*.sqlite3*
+/config/master.key
+__pycache__/
+.pytest_cache/
+*.pyc
+labs/*/sandbox/
+.env
+.venv/
+# Written by bundle install and bin/rails db:prepare; this reference repo does not ship them.
+/Gemfile.lock
+/db/schema.rb
