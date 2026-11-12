@@ -33,6 +33,8 @@ jobs:
         run: python -m pytest -q anchor_ai/tests
       - name: Versioned offline retrieval gate
         run: python eval/retrieval_gate.py
+      - name: Document-level dense versus hybrid benchmark
+        run: python -m eval.retrieval_eval --details
       - name: Accumulated Rails tests
         # One Rails test checks the default provider, so the job-wide setting is removed for this step.
         run: env -u ANCHOR_LLM_PROVIDER bin/rails test
