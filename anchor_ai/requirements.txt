@@ -18,6 +18,9 @@ scikit-learn>=1.4,<2
 # MCP uses the constrained JSON-response Streamable HTTP tools subset.
 jsonschema>=4,<5
 
+# LCEL uses Anchor's existing model adapter, not a new provider SDK.
+langchain-core>=1.7,<1.8
+
 # MCP server: the official SDK, pinned to one release because 2.x changed
 # its API (FastMCP became MCPServer). PyJWT verifies OAuth access tokens.
 mcp==2.3.0
